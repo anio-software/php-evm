@@ -128,7 +128,7 @@ final class LoaderInstance extends EVM\EVMLoaderInstance {
 		$timing = new EVM\Utils\HashMap;
 		$updateIndexTiming = 0;
 
-		foreach ($this->getPHPDefinitionXMLMappings()->entries() as [$kind]) {
+		foreach (EVM\PHP\PHPDefinitionKind::cases() as $kind) {
 			$elapsedTime = (int)EVM\EVMTimingStatistics::measure(
 				function() use ($kind, $data) {
 					loadPHPDefinitionsFromPHPXMLElementsData(
