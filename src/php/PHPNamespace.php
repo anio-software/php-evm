@@ -127,4 +127,29 @@ final class PHPNamespace implements PHPStructuredObject {
 		->withProperty(PHPLogicalProperty::kNamespaceFunctionAliases    , $this->getFunctionAliases())
 		->finalize();
 	}
+
+	static public function fromName(PHPNamespace $globalNamespace, string $path): self {
+		$path = \ltrim($path, "\\");
+
+		if ($path === "") {
+			return $globalNamespace;
+		}
+
+		$currentNamespace = $globalNamespace;
+
+		foreach (\explode("\\", $path) as $piece) {
+			$namespaces = $currentNamespace->getNamespaces();
+
+			if (\array_key_exists($piece, $namespaces)) {
+				$currentNamespace = $namespaces[$piece];
+			} else {
+				$newNamespace = new self($piece, $currentNamespace);
+
+				$currentNamespace->addNamespace($newNamespace);
+				$currentNamespace = $newNamespace;
+			}
+		}
+
+		return $currentNamespace;
+	}
 }
