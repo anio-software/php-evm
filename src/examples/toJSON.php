@@ -19,6 +19,4 @@ $result = EVM\load(
 
 \fwrite(\STDERR, $result->statistics->toString());
 
-echo \json_encode(
-	$result->phpManual, \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES
-)."\n";
+echo $result->phpManual->toCanonicalJson()."\n";
