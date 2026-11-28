@@ -20,8 +20,8 @@ $result2 = EVM\load(
 );
 
 // Compute diff
-$diff = $result1->phpManual->getOrBuildIndex()->diff(
-	$result2->phpManual->getOrBuildIndex()
+$diff = $result1->phpManual->getIndex()->diff(
+	$result2->phpManual->getIndex()
 );
 
 foreach ($diff->removed as $definition) {

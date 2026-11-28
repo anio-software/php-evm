@@ -37,7 +37,7 @@ $result = EVM\load(
 );
 
 // Retrieve a function from the manual.
-$function = $result->phpManual->getOrBuildIndex()->getFunctions()["\\strpos"];
+$function = $result->phpManual->getIndex()->getFunctions()["\\strpos"];
 
 // Print the function signature.
 echo "Signature: ".$function->renderSignature()."\n\n";
@@ -115,8 +115,8 @@ $result2 = EVM\load(
 );
 
 // Compute diff
-$diff = $result1->phpManual->getOrBuildIndex()->diff(
-	$result2->phpManual->getOrBuildIndex()
+$diff = $result1->phpManual->getIndex()->diff(
+	$result2->phpManual->getIndex()
 );
 
 foreach ($diff->removed as $definition) {

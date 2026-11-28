@@ -13,7 +13,7 @@ $result = EVM\load(
 );
 
 // Retrieve a function from the manual.
-$function = $result->phpManual->getOrBuildIndex()->getFunctions()["\\strpos"];
+$function = $result->phpManual->getIndex()->getFunctions()["\\strpos"];
 
 // Print the function signature.
 echo "Signature: ".$function->renderSignature()."\n\n";
