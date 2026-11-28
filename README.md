@@ -270,10 +270,10 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
         "@reference.id": "function.str-pad",
         "@definition.metadata": {
             "$logicalPropertyDomainPath": "kDefinitionMetadata",
-            "#extensionMembership": "kCore",
+            "#extensionMembership": "ExtensionMembership::kCore",
             "#bookId": "book.strings"
         },
-        "@definition.kind": "kFunction",
+        "@definition.kind": "DefinitionKind::kFunction",
         "@definition.namespace": "",
         "@definition.name": "str_pad",
         "@definition.fullyQualifiedName": "\\str_pad",
@@ -283,9 +283,9 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
                 "#name": "string",
                 "#type": {
                     "$logicalPropertyDomainPath": "kType/kBuiltinType",
-                    "@type.kind": "kBuiltin",
+                    "@type.kind": "TypeKind::kBuiltin",
                     "@type.namespace": null,
-                    "#kind": "kString"
+                    "#kind": "BuiltinTypeKind::kString"
                 },
                 "#initializer": null,
                 "#flags": 0
@@ -295,9 +295,9 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
                 "#name": "length",
                 "#type": {
                     "$logicalPropertyDomainPath": "kType/kBuiltinType",
-                    "@type.kind": "kBuiltin",
+                    "@type.kind": "TypeKind::kBuiltin",
                     "@type.namespace": null,
-                    "#kind": "kInt"
+                    "#kind": "BuiltinTypeKind::kInt"
                 },
                 "#initializer": null,
                 "#flags": 0
@@ -307,17 +307,17 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
                 "#name": "pad_string",
                 "#type": {
                     "$logicalPropertyDomainPath": "kType/kBuiltinType",
-                    "@type.kind": "kBuiltin",
+                    "@type.kind": "TypeKind::kBuiltin",
                     "@type.namespace": null,
-                    "#kind": "kString"
+                    "#kind": "BuiltinTypeKind::kString"
                 },
                 "#initializer": {
                     "$logicalPropertyDomainPath": "kExpression/kLiteral/kStringLiteral",
-                    "@expression.kind": "kLiteral",
+                    "@expression.kind": "ExpressionKind::kLiteral",
                     "@expression.sourceCode": "\" \"",
-                    "@literal.kind": "kString",
+                    "@literal.kind": "LiteralKind::kString",
                     "@literal.value": " ",
-                    "#kind": "kDoubleQuoted"
+                    "#kind": "StringLiteralKind::kDoubleQuoted"
                 },
                 "#flags": 1
             },
@@ -326,23 +326,23 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
                 "#name": "pad_type",
                 "#type": {
                     "$logicalPropertyDomainPath": "kType/kBuiltinType",
-                    "@type.kind": "kBuiltin",
+                    "@type.kind": "TypeKind::kBuiltin",
                     "@type.namespace": null,
-                    "#kind": "kInt"
+                    "#kind": "BuiltinTypeKind::kInt"
                 },
                 "#initializer": {
                     "$logicalPropertyDomainPath": "kExpression/kConstantFetch",
-                    "@expression.kind": "kConstantFetch",
+                    "@expression.kind": "ExpressionKind::kConstantFetch",
                     "@expression.sourceCode": null,
                     "#constant": {
                         "$logicalPropertyDomainPath": "kReference/kDefinition",
                         "@reference.id": "constant.str-pad-right",
                         "#metadata": {
                             "$logicalPropertyDomainPath": "kDefinitionMetadata",
-                            "#extensionMembership": "kCore",
+                            "#extensionMembership": "ExtensionMembership::kCore",
                             "#bookId": "book.strings"
                         },
-                        "#kind": "kConstant",
+                        "#kind": "DefinitionKind::kConstant",
                         "#namespace": "",
                         "#name": "STR_PAD_RIGHT",
                         "#fullyQualifiedName": "\\STR_PAD_RIGHT"
@@ -354,9 +354,9 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
         "#flags": 0,
         "#returnType": {
             "$logicalPropertyDomainPath": "kType/kBuiltinType",
-            "@type.kind": "kBuiltin",
+            "@type.kind": "TypeKind::kBuiltin",
             "@type.namespace": null,
-            "#kind": "kString"
+            "#kind": "BuiltinTypeKind::kString"
         }
     }
 }
