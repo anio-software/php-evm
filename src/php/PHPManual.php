@@ -36,26 +36,7 @@ final class PHPManual implements PHPStructuredObject {
 	}
 
 	public function getOrCreateNamespace(string $path): PHPNamespace {
-		if ($path === "") {
-			return $this->globalNamespace;
-		}
-
-		$currentNamespace = $this->globalNamespace;
-
-		foreach (\explode("\\", $path) as $piece) {
-			$namespaces = $currentNamespace->getNamespaces();
-
-			if (\array_key_exists($piece, $namespaces)) {
-				$currentNamespace = $namespaces[$piece];
-			} else {
-				$newNamespace = new PHPNamespace($piece, $currentNamespace);
-
-				$currentNamespace->addNamespace($newNamespace);
-				$currentNamespace = $newNamespace;
-			}
-		}
-
-		return $currentNamespace;
+		return PHPNamespace::fromName($this->globalNamespace, $path);
 	}
 
 	public function parseQualifiedName(string $name): PHPQualifiedName {
