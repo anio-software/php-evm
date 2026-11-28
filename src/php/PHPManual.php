@@ -2,6 +2,8 @@
 
 namespace AnioSoftware\EVM\PHP;
 
+use AnioSoftware\EVM\Utils as Utils;
+
 final class PHPManual implements PHPStructuredObject {
 	use PHPStructuredObjectBehavior;
 
@@ -77,5 +79,17 @@ final class PHPManual implements PHPStructuredObject {
 		->withProperty(PHPLogicalProperty::kManualEnums          , PHPManualEnums::instance())
 		->withProperty(PHPLogicalProperty::kManualGlobalNamespace, $this->globalNamespace)
 		->finalize();
+	}
+
+	public function toCanonicalJson(
+		int $flags = \JSON_THROW_ON_ERROR    |
+		             \JSON_PRETTY_PRINT      |
+		             \JSON_UNESCAPED_SLASHES
+	): string {
+		$data = $this->toCanonicalizedArray();
+
+		Utils\ksort_r($data, \SORT_STRING);
+
+		return \json_encode($data, $flags);
 	}
 }
