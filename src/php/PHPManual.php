@@ -17,6 +17,14 @@ final class PHPManual implements PHPStructuredObject {
 		return $this->index;
 	}
 
+	public function getIndex(): PHPManualIndex {
+		if ($this->index === NULL) {
+			throw new \LogicException("PHPManualIndex has not been initialized.");
+		}
+
+		return $this->index;
+	}
+
 	public function getOrBuildIndex(): PHPManualIndex {
 		return $this->index ?? $this->buildIndex();
 	}
