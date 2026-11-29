@@ -15,7 +15,7 @@ function canonicalizeStructuredObject(
 
 	$chain = $obj->getLogicalPropertySet()->getInheritanceChain();
 	$lastIndex = \count($chain) - 1;
-	$domain = $chain[$lastIndex]->getDomain()->value;
+//	$domain = $chain[$lastIndex]->getDomain()->value;
 
 	$normalizeValue = static function(
 		mixed $value
@@ -28,16 +28,16 @@ function canonicalizeStructuredObject(
 	};
 
 	for ($i = 0; $i <= $lastIndex; ++$i) {
-		$keyPrefix = ($i === $lastIndex) ? "#" : "@";
+//		$keyPrefix = ($i === $lastIndex) ? "#" : "@";
 
 		foreach ($chain[$i]->entries() as [$key, $value]) {
-			$key = $key->value;
+//			$key = $key->value;
 
-			if (\str_starts_with($key, $domain.".")) {
-				$key = \substr($key, \strlen($domain."."));
-			}
+//			if (\str_starts_with($key, $domain.".")) {
+//				$key = \substr($key, \strlen($domain."."));
+//			}
 
-			$arr[$keyPrefix.$key] = $normalizeValue($value);
+			$arr[$key->value] = $normalizeValue($value);
 		}
 	}
 
