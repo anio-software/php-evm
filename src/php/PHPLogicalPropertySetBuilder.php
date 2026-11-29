@@ -12,7 +12,10 @@ final class PHPLogicalPropertySetBuilder {
 	) {}
 
 	public function withProperty(PHPLogicalProperty $prop, mixed $value): self {
-		if (!\str_starts_with($prop->value, $this->domain->value.".")) {
+		// strip "@"
+		$propName = \substr($prop->value, 1);
+
+		if (!\str_starts_with($propName, $this->domain->value.".")) {
 			throw new \InvalidArgumentException("Cannot add property ({$prop->value}) to foreign domain '{$this->domain->value}'.");
 		}
 
