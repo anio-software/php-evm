@@ -270,93 +270,93 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
         "@reference.id": "function.str-pad",
         "@definition.metadata": {
             "$logicalPropertyDomainPath": "kDefinitionMetadata",
-            "#extensionMembership": "ExtensionMembership::kCore",
-            "#bookId": "book.strings"
+            "@definitionMetadata.extensionMembership": "ExtensionMembership::kCore",
+            "@definitionMetadata.bookId": "book.strings"
         },
         "@definition.kind": "DefinitionKind::kFunction",
         "@definition.namespace": "",
         "@definition.name": "str_pad",
         "@definition.fullyQualifiedName": "\\str_pad",
-        "#parameters": [
+        "@function.parameters": [
             {
                 "$logicalPropertyDomainPath": "kFunctionParameter",
-                "#name": "string",
-                "#type": {
+                "@functionParameter.name": "string",
+                "@functionParameter.type": {
                     "$logicalPropertyDomainPath": "kType/kBuiltinType",
                     "@type.kind": "TypeKind::kBuiltin",
                     "@type.namespace": null,
-                    "#kind": "BuiltinTypeKind::kString"
+                    "@builtinType.kind": "BuiltinTypeKind::kString"
                 },
-                "#initializer": null,
-                "#flags": 0
+                "@functionParameter.initializer": null,
+                "@functionParameter.flags": 0
             },
             {
                 "$logicalPropertyDomainPath": "kFunctionParameter",
-                "#name": "length",
-                "#type": {
+                "@functionParameter.name": "length",
+                "@functionParameter.type": {
                     "$logicalPropertyDomainPath": "kType/kBuiltinType",
                     "@type.kind": "TypeKind::kBuiltin",
                     "@type.namespace": null,
-                    "#kind": "BuiltinTypeKind::kInt"
+                    "@builtinType.kind": "BuiltinTypeKind::kInt"
                 },
-                "#initializer": null,
-                "#flags": 0
+                "@functionParameter.initializer": null,
+                "@functionParameter.flags": 0
             },
             {
                 "$logicalPropertyDomainPath": "kFunctionParameter",
-                "#name": "pad_string",
-                "#type": {
+                "@functionParameter.name": "pad_string",
+                "@functionParameter.type": {
                     "$logicalPropertyDomainPath": "kType/kBuiltinType",
                     "@type.kind": "TypeKind::kBuiltin",
                     "@type.namespace": null,
-                    "#kind": "BuiltinTypeKind::kString"
+                    "@builtinType.kind": "BuiltinTypeKind::kString"
                 },
-                "#initializer": {
+                "@functionParameter.initializer": {
                     "$logicalPropertyDomainPath": "kExpression/kLiteral/kStringLiteral",
                     "@expression.kind": "ExpressionKind::kLiteral",
                     "@expression.sourceCode": "\" \"",
                     "@literal.kind": "LiteralKind::kString",
                     "@literal.value": " ",
-                    "#kind": "StringLiteralKind::kDoubleQuoted"
+                    "@stringLiteral.kind": "StringLiteralKind::kDoubleQuoted"
                 },
-                "#flags": 1
+                "@functionParameter.flags": 1
             },
             {
                 "$logicalPropertyDomainPath": "kFunctionParameter",
-                "#name": "pad_type",
-                "#type": {
+                "@functionParameter.name": "pad_type",
+                "@functionParameter.type": {
                     "$logicalPropertyDomainPath": "kType/kBuiltinType",
                     "@type.kind": "TypeKind::kBuiltin",
                     "@type.namespace": null,
-                    "#kind": "BuiltinTypeKind::kInt"
+                    "@builtinType.kind": "BuiltinTypeKind::kInt"
                 },
-                "#initializer": {
+                "@functionParameter.initializer": {
                     "$logicalPropertyDomainPath": "kExpression/kConstantFetch",
                     "@expression.kind": "ExpressionKind::kConstantFetch",
                     "@expression.sourceCode": null,
-                    "#constant": {
+                    "@constantFetch.constant": {
                         "$logicalPropertyDomainPath": "kReference/kDefinition",
                         "@reference.id": "constant.str-pad-right",
-                        "#metadata": {
+                        "@definition.metadata": {
                             "$logicalPropertyDomainPath": "kDefinitionMetadata",
-                            "#extensionMembership": "ExtensionMembership::kCore",
-                            "#bookId": "book.strings"
+                            "@definitionMetadata.extensionMembership": "ExtensionMembership::kCore",
+                            "@definitionMetadata.bookId": "book.strings"
                         },
-                        "#kind": "DefinitionKind::kConstant",
-                        "#namespace": "",
-                        "#name": "STR_PAD_RIGHT",
-                        "#fullyQualifiedName": "\\STR_PAD_RIGHT"
+                        "@definition.kind": "DefinitionKind::kConstant",
+                        "@definition.namespace": "",
+                        "@definition.name": "STR_PAD_RIGHT",
+                        "@definition.fullyQualifiedName": "\\STR_PAD_RIGHT"
                     }
                 },
-                "#flags": 1
+                "@functionParameter.flags": 1
             }
         ],
-        "#flags": 0,
-        "#returnType": {
+        "@function.flags": 0,
+        "@function.returnType": {
             "$logicalPropertyDomainPath": "kType/kBuiltinType",
             "@type.kind": "TypeKind::kBuiltin",
             "@type.namespace": null,
-            "#kind": "BuiltinTypeKind::kString"
+            "@builtinType.kind": "BuiltinTypeKind::kString"
         }
     }
 }
