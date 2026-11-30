@@ -3,7 +3,6 @@
 require_once __DIR__."/ValueChange.php";
 require_once __DIR__."/bits/jsonSerializeEnumObject.php";
 require_once __DIR__."/bits/canonicalizeStructuredObject.php";
-require_once __DIR__."/bits/enumFactory.php";
 
 require_once __DIR__."/PHPLogicalProperty.php";
 require_once __DIR__."/PHPLogicalPropertyDomain.php";
