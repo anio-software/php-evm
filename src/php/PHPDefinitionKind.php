@@ -10,6 +10,17 @@ enum PHPDefinitionKind: string implements \JsonSerializable {
 	case kFunction      = "function";
 	case kFunctionAlias = "functionAlias";
 
+	public function getClass(): string {
+		return match ($this) {
+			self::kClass         => PHPClass::class,
+			self::kInterface     => PHPInterface::class,
+			self::kEnum          => PHPEnum::class,
+			self::kConstant      => PHPConstant::class,
+			self::kFunction      => PHPFunction::class,
+			self::kFunctionAlias => PHPFunctionAlias::class
+		};
+	}
+
 	public function jsonSerialize(): mixed {
 		return Bits\jsonSerializeEnumObject($this);
 	}
