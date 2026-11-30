@@ -27,11 +27,6 @@ enum PHPLogicalPropertyDomain: string implements \JsonSerializable {
 	case kFunctionParameter  = "functionParameter";
 	case kFunction           = "function";
 
-	case kEnum               = "enum";
-	case kInterface          = "interface";
-	case kClass              = "class";
-	case kConstant           = "constant";
-
 	case kManual             = "manual";
 	case kManualEnums        = "manualEnums";
 
@@ -60,11 +55,6 @@ enum PHPLogicalPropertyDomain: string implements \JsonSerializable {
 			self::kFunctionAlias      => PHPFunctionAlias::class,
 			self::kFunctionParameter  => PHPFunctionParameter::class,
 			self::kFunction           => PHPFunction::class,
-
-			self::kEnum               => PHPEnum::class,
-			self::kInterface          => PHPInterface::class,
-			self::kClass              => PHPClass::class,
-			self::kConstant           => PHPConstant::class,
 
 			self::kManual             => PHPManual::class,
 			self::kManualEnums        => PHPManualEnums::class
