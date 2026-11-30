@@ -6,6 +6,13 @@ enum PHPNumberLiteralKind: string implements \JsonSerializable {
 	case kFloat   = "float";
 	case kInteger = "integer";
 
+	public function getClass(): string {
+		return match ($this) {
+			self::kFloat   => PHPFloatLiteral::class,
+			self::kInteger => PHPIntegerLiteral::class
+		};
+	}
+
 	public function jsonSerialize(): mixed {
 		return Bits\jsonSerializeEnumObject($this);
 	}
