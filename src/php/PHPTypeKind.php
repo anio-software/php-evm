@@ -10,6 +10,17 @@ enum PHPTypeKind: string implements \JsonSerializable {
 	case kUnspecified  = "unspecified";
 	case kUnknown      = "unknown";
 
+	public function getClass(): string {
+		return match ($this) {
+			self::kBuiltin      => PHPBuiltinType::class,
+			self::kNamed        => PHPNamedType::class,
+			self::kUnion        => PHPUnionType::class,
+			self::kIntersection => PHPIntersectionType::class,
+			self::kUnspecified  => PHPUnspecifiedType::class,
+			self::kUnknown      => PHPUnknownType::class
+		};
+	}
+
 	public function jsonSerialize(): mixed {
 		return Bits\jsonSerializeEnumObject($this);
 	}
