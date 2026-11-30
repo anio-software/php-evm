@@ -2,7 +2,7 @@
 
 namespace AnioSoftware\EVM\PHP;
 
-enum PHPNumberLiteralKind: string implements \JsonSerializable {
+enum PHPNumberLiteralKind: string implements \JsonSerializable, PHPClassResolvable {
 	case kFloat   = "float";
 	case kInteger = "integer";
 

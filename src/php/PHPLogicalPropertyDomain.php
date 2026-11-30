@@ -2,7 +2,7 @@
 
 namespace AnioSoftware\EVM\PHP;
 
-enum PHPLogicalPropertyDomain: string implements \JsonSerializable {
+enum PHPLogicalPropertyDomain: string implements \JsonSerializable, PHPClassResolvable {
 	case kReference          = "reference";
 
 	case kDefinition         = "definition";

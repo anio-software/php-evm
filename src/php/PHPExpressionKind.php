@@ -2,7 +2,7 @@
 
 namespace AnioSoftware\EVM\PHP;
 
-enum PHPExpressionKind: string implements \JsonSerializable {
+enum PHPExpressionKind: string implements \JsonSerializable, PHPClassResolvable {
 	case kLiteral       = "literal";
 	case kPlaceholder   = "placeholder";
 	case kRaw           = "raw";
