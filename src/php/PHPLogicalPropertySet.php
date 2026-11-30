@@ -19,8 +19,8 @@ final readonly class PHPLogicalPropertySet {
 		];
 
 		$this->path = $parent !== null
-		            ? $parent->getPath()."/".$domain->name
-		            : $domain->name;
+		            ? $parent->getPath()."/".$domain->value
+		            : $domain->value;
 	}
 
 	public function entries(): array {
