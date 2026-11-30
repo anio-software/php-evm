@@ -7,6 +7,13 @@ enum PHPStringLiteralKind: string implements \JsonSerializable {
 	case kDoubleQuoted = "doubleQuoted";
 	// ... more to be added
 
+	public function getClass(): string {
+		return match ($this) {
+//			self::kSingleQuoted => PHPSingleQuotedStringLiteral::class,
+			self::kDoubleQuoted => PHPDoubleQuotedStringLiteral::class
+		};
+	}
+
 	public function jsonSerialize(): mixed {
 		return Bits\jsonSerializeEnumObject($this);
 	}
