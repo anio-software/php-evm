@@ -266,83 +266,83 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
 ```json
 {
     "str_pad": {
-        "$logicalPropertyDomainPath": "kReference/kDefinition/kFunction",
+        "$logicalPropertyDomainPath": "reference/definition/function",
         "@reference.id": "function.str-pad",
         "@definition.metadata": {
-            "$logicalPropertyDomainPath": "kDefinitionMetadata",
-            "@definitionMetadata.extensionMembership": "ExtensionMembership::kCore",
+            "$logicalPropertyDomainPath": "definitionMetadata",
+            "@definitionMetadata.extensionMembership": "core",
             "@definitionMetadata.bookId": "book.strings"
         },
-        "@definition.kind": "DefinitionKind::kFunction",
+        "@definition.kind": "function",
         "@definition.namespace": "",
         "@definition.name": "str_pad",
         "@definition.fullyQualifiedName": "\\str_pad",
         "@function.parameters": [
             {
-                "$logicalPropertyDomainPath": "kFunctionParameter",
+                "$logicalPropertyDomainPath": "functionParameter",
                 "@functionParameter.name": "string",
                 "@functionParameter.type": {
-                    "$logicalPropertyDomainPath": "kType/kBuiltinType",
-                    "@type.kind": "TypeKind::kBuiltin",
+                    "$logicalPropertyDomainPath": "type/builtinType",
+                    "@type.kind": "builtin",
                     "@type.namespace": null,
-                    "@builtinType.kind": "BuiltinTypeKind::kString"
+                    "@builtinType.kind": "string"
                 },
                 "@functionParameter.initializer": null,
                 "@functionParameter.flags": 0
             },
             {
-                "$logicalPropertyDomainPath": "kFunctionParameter",
+                "$logicalPropertyDomainPath": "functionParameter",
                 "@functionParameter.name": "length",
                 "@functionParameter.type": {
-                    "$logicalPropertyDomainPath": "kType/kBuiltinType",
-                    "@type.kind": "TypeKind::kBuiltin",
+                    "$logicalPropertyDomainPath": "type/builtinType",
+                    "@type.kind": "builtin",
                     "@type.namespace": null,
-                    "@builtinType.kind": "BuiltinTypeKind::kInt"
+                    "@builtinType.kind": "int"
                 },
                 "@functionParameter.initializer": null,
                 "@functionParameter.flags": 0
             },
             {
-                "$logicalPropertyDomainPath": "kFunctionParameter",
+                "$logicalPropertyDomainPath": "functionParameter",
                 "@functionParameter.name": "pad_string",
                 "@functionParameter.type": {
-                    "$logicalPropertyDomainPath": "kType/kBuiltinType",
-                    "@type.kind": "TypeKind::kBuiltin",
+                    "$logicalPropertyDomainPath": "type/builtinType",
+                    "@type.kind": "builtin",
                     "@type.namespace": null,
-                    "@builtinType.kind": "BuiltinTypeKind::kString"
+                    "@builtinType.kind": "string"
                 },
                 "@functionParameter.initializer": {
-                    "$logicalPropertyDomainPath": "kExpression/kLiteral/kStringLiteral",
-                    "@expression.kind": "ExpressionKind::kLiteral",
+                    "$logicalPropertyDomainPath": "expression/literal/stringLiteral",
+                    "@expression.kind": "literal",
                     "@expression.sourceCode": "\" \"",
-                    "@literal.kind": "LiteralKind::kString",
+                    "@literal.kind": "string",
                     "@literal.value": " ",
-                    "@stringLiteral.kind": "StringLiteralKind::kDoubleQuoted"
+                    "@stringLiteral.kind": "doubleQuoted"
                 },
                 "@functionParameter.flags": 1
             },
             {
-                "$logicalPropertyDomainPath": "kFunctionParameter",
+                "$logicalPropertyDomainPath": "functionParameter",
                 "@functionParameter.name": "pad_type",
                 "@functionParameter.type": {
-                    "$logicalPropertyDomainPath": "kType/kBuiltinType",
-                    "@type.kind": "TypeKind::kBuiltin",
+                    "$logicalPropertyDomainPath": "type/builtinType",
+                    "@type.kind": "builtin",
                     "@type.namespace": null,
-                    "@builtinType.kind": "BuiltinTypeKind::kInt"
+                    "@builtinType.kind": "int"
                 },
                 "@functionParameter.initializer": {
-                    "$logicalPropertyDomainPath": "kExpression/kConstantFetch",
-                    "@expression.kind": "ExpressionKind::kConstantFetch",
+                    "$logicalPropertyDomainPath": "expression/constantFetch",
+                    "@expression.kind": "constantFetch",
                     "@expression.sourceCode": null,
                     "@constantFetch.constant": {
-                        "$logicalPropertyDomainPath": "kReference/kDefinition",
+                        "$logicalPropertyDomainPath": "reference/definition",
                         "@reference.id": "constant.str-pad-right",
                         "@definition.metadata": {
-                            "$logicalPropertyDomainPath": "kDefinitionMetadata",
-                            "@definitionMetadata.extensionMembership": "ExtensionMembership::kCore",
+                            "$logicalPropertyDomainPath": "definitionMetadata",
+                            "@definitionMetadata.extensionMembership": "core",
                             "@definitionMetadata.bookId": "book.strings"
                         },
-                        "@definition.kind": "DefinitionKind::kConstant",
+                        "@definition.kind": "constant",
                         "@definition.namespace": "",
                         "@definition.name": "STR_PAD_RIGHT",
                         "@definition.fullyQualifiedName": "\\STR_PAD_RIGHT"
@@ -353,10 +353,10 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
         ],
         "@function.flags": 0,
         "@function.returnType": {
-            "$logicalPropertyDomainPath": "kType/kBuiltinType",
-            "@type.kind": "TypeKind::kBuiltin",
+            "$logicalPropertyDomainPath": "type/builtinType",
+            "@type.kind": "builtin",
             "@type.namespace": null,
-            "@builtinType.kind": "BuiltinTypeKind::kString"
+            "@builtinType.kind": "string"
         }
     }
 }
