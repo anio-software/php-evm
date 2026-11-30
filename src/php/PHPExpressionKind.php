@@ -9,6 +9,15 @@ enum PHPExpressionKind: string implements \JsonSerializable {
 	case kConstantFetch = "constantFetch";
 	// ... more to be added
 
+	public function getClass(): string {
+		return match ($this) {
+			self::kLiteral       => PHPLiteral::class,
+			self::kPlaceholder   => PHPPlaceholderExpression::class,
+			self::kRaw           => PHPRawExpression::class,
+			self::kConstantFetch => PHPConstantFetchExpression::class
+		};
+	}
+
 	public function jsonSerialize(): mixed {
 		return Bits\jsonSerializeEnumObject($this);
 	}
