@@ -19,4 +19,11 @@ final readonly class PHPNullLiteral extends PHPLiteral {
 
 		return $instance ??= new self;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		return self::instance();
+	}
 }
