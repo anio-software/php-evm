@@ -18,6 +18,14 @@ enum PHPLiteralKind: string implements \JsonSerializable, PHPClassResolvable {
 		};
 	}
 
+	public function resolveFurther(\stdClass $object): ?PHPClassResolvable {
+		return match ($this) {
+			self::kNumber => PHPNumberLiteralKind::from($object->{PHPLogicalProperty::kNumberLiteralKind->value}),
+			self::kString => PHPStringLiteralKind::from($object->{PHPLogicalProperty::kStringLiteralKind->value}),
+			default       => NULL
+		};
+	}
+
 	public function jsonSerialize(): mixed {
 		return Bits\jsonSerializeEnumObject($this);
 	}

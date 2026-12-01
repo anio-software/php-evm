@@ -21,6 +21,10 @@ enum PHPDefinitionKind: string implements \JsonSerializable, PHPClassResolvable 
 		};
 	}
 
+	public function resolveFurther(\stdClass $object): ?PHPClassResolvable {
+		return NULL;
+	}
+
 	public function jsonSerialize(): mixed {
 		return Bits\jsonSerializeEnumObject($this);
 	}
