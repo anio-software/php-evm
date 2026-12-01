@@ -2,7 +2,7 @@
 
 namespace AnioSoftware\EVM\PHP;
 
-readonly class PHPReference implements PHPStructuredObject {
+readonly abstract class PHPReference implements PHPStructuredObject {
 	use PHPStructuredObjectBehavior;
 
 	private PHPLogicalPropertySet $props;
