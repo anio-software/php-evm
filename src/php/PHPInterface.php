@@ -33,7 +33,7 @@ final readonly class PHPInterface extends PHPDefinition {
 	): static {
 		$args = PHPDefinitionConstructorParameters::fromJsonDecodedObject($context, $object);
 
-		return new self(
+		return self::create(
 			metadata    : $args->metadata,
 			namespace   : $args->namespace,
 			referenceId : $args->referenceId,
