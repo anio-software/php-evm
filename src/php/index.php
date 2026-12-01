@@ -7,6 +7,7 @@ require_once __DIR__."/bits/jsonSerializeEnumObject.php";
 require_once __DIR__."/bits/canonicalizeStructuredObject.php";
 require_once __DIR__."/bits/logicalPropertyDomainPathMatches.php";
 require_once __DIR__."/bits/getInitialResolverForDomainPath.php";
+require_once __DIR__."/bits/resolveStructuredObjectClass.php";
 require_once __DIR__."/bits/createStructuredObjectFromJSONObject.php";
 
 require_once __DIR__."/PHPLogicalProperty.php";
