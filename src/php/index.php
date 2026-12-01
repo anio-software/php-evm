@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__."/PHPClassResolvable.php";
+require_once __DIR__."/PHPStructuredObjectDeserializationResolver.php";
 require_once __DIR__."/ValueChange.php";
 require_once __DIR__."/bits/jsonSerializeEnumObject.php";
 require_once __DIR__."/bits/canonicalizeStructuredObject.php";

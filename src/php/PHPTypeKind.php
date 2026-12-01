@@ -2,7 +2,7 @@
 
 namespace AnioSoftware\EVM\PHP;
 
-enum PHPTypeKind: string implements \JsonSerializable, PHPClassResolvable {
+enum PHPTypeKind: string implements \JsonSerializable, PHPStructuredObjectDeserializationResolver {
 	case kBuiltin      = "builtin";
 	case kNamed        = "named";
 	case kUnion        = "union";
@@ -21,7 +21,7 @@ enum PHPTypeKind: string implements \JsonSerializable, PHPClassResolvable {
 		};
 	}
 
-	public function resolveFurther(\stdClass $object): ?PHPClassResolvable {
+	public function resolveFurther(\stdClass $object): ?PHPStructuredObjectDeserializationResolver {
 		return NULL;
 	}
 
