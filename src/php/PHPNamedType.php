@@ -59,4 +59,19 @@ final readonly class PHPNamedType extends PHPType {
 	public function getLogicalPropertySet(): PHPLogicalPropertySet {
 		return $this->props;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+		$qualifiedName = $context->phpManual->parseQualifiedName(
+			$accessor->getProperty(PHPLogicalProperty::kNamedTypeFullyQualifiedName)
+		);
+
+		return new self(
+			$context->phpManual->getOrCreateNamespace($qualifiedName->namespace),
+			$qualifiedName->localName
+		);
+	}
 }
