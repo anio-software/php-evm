@@ -73,4 +73,18 @@ final class PHPManual implements PHPStructuredObject {
 
 		return \json_encode($data, $flags);
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		$globalNamespace = Bits\createStructuredObjectFromJSONObject(
+			$context,
+			$accessor->getProperty(PHPLogicalProperty::kManualGlobalNamespace)
+		);
+
+		return new self($globalNamespace);
+	}
 }
