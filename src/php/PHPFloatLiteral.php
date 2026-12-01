@@ -31,4 +31,16 @@ final readonly class PHPFloatLiteral extends PHPNumberLiteral {
 
 		return $str;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		return new self(
+			$accessor->getProperty(PHPLogicalProperty::kLiteralValue),
+			$accessor->getProperty(PHPLogicalProperty::kExpressionSourceCode)
+		);
+	}
 }
