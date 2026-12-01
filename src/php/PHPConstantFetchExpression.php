@@ -38,4 +38,19 @@ final readonly class PHPConstantFetchExpression extends PHPExpression {
 	public function getLogicalPropertySet(): PHPLogicalPropertySet {
 		return $this->props;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		return new self(
+			PHPConstant::fromJsonDecodedObject(
+				$context, $accessor->getProperty(PHPLogicalProperty::kConstantFetchConstant)
+			),
+
+			$accessor->getProperty(PHPLogicalProperty::kExpressionSourceCode)
+		);
+	}
 }
