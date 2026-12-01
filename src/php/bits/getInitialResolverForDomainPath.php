@@ -9,15 +9,15 @@ function getInitialResolverForDomainPath(
 	\stdClass $object
 ): ?PHP\PHPStructuredObjectDeserializationResolver {
 	return match (true) {
-		$domainPath === "manual" => new DirectStructuredObjectDeserializationResolver(
+		$domainPath === "manual" => DirectStructuredObjectDeserializationResolver::forClass(
 			PHP\PHPManual::class
 		),
 
-		$domainPath === "namespace" => new DirectStructuredObjectDeserializationResolver(
+		$domainPath === "namespace" => DirectStructuredObjectDeserializationResolver::forClass(
 			PHP\PHPNamespace::class
 		),
 
-		$domainPath === "functionParameter" => new DirectStructuredObjectDeserializationResolver(
+		$domainPath === "functionParameter" => DirectStructuredObjectDeserializationResolver::forClass(
 			PHP\PHPFunctionParameter::class
 		),
 

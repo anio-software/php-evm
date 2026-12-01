@@ -5,7 +5,7 @@ namespace AnioSoftware\EVM\PHP\Bits;
 use AnioSoftware\EVM\PHP as PHP;
 
 final readonly class DirectStructuredObjectDeserializationResolver implements PHP\PHPStructuredObjectDeserializationResolver {
-	public function __construct(
+	private function __construct(
 		private string $class
 	) {}
 
@@ -15,5 +15,15 @@ final readonly class DirectStructuredObjectDeserializationResolver implements PH
 
 	public function resolveFurther(\stdClass $object): ?PHP\PHPStructuredObjectDeserializationResolver {
 		return NULL;
+	}
+
+	static public function forClass(string $class): self {
+		static $instances = [];
+
+		if (!\array_key_exists($class, $instances)) {
+			$instances[$class] = new self($class);
+		}
+
+		return $instances[$class];
 	}
 }
