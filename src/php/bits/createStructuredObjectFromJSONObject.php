@@ -8,19 +8,11 @@ function createStructuredObjectFromJSONObject(
 	PHP\PHPStructuredObjectDeserializationContext $context,
 	\stdClass $object
 ): PHP\PHPStructuredObject {
-	$domainPathProperty = PHP\PHPLogicalProperty::kLogicalPropertyDomainPath->value;
+	$class = resolveStructuredObjectClass($object);
 
-	if (!\property_exists($object, $domainPathProperty)) {
-		throw new \InvalidArgumentException("Object does not have '$domainPathProperty' property.");
-	}
-
-	$domainPath = $object->{$domainPathProperty};
-	$domainPathParts = \explode("/", $domainPath);
-	$domainName = $domainPathParts[\count($domainPathParts) - 1];
-	$domain = PHP\PHPLogicalPropertyDomain::from($domainName);
-	$class = $domain->getClass();
-
-	if (!\method_exists($class, "fromJsonDecodedObject")) {
+	if ($class === NULL) {
+		throw new \LogicException("Unable to map object to a concrete class.");
+	} else if (!\method_exists($class, "fromJsonDecodedObject")) {
 		throw new \LogicException("Class '$class' does not implement 'fromJsonDecodedObject'.");
 	}
 
