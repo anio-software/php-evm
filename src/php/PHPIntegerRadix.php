@@ -29,4 +29,14 @@ enum PHPIntegerRadix: string implements \JsonSerializable {
 	public function jsonSerialize(): mixed {
 		return Bits\jsonSerializeEnumObject($this);
 	}
+
+	static public function fromRadix(int $radix): ?self {
+		foreach (self::cases() as $case) {
+			if ($case->getRadix() === $radix) {
+				return $case;
+			}
+		}
+
+		return NULL;
+	}
 }
