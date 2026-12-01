@@ -170,4 +170,33 @@ final readonly class PHPFunction extends PHPDefinition {
 	public function getLogicalPropertySet(): PHPLogicalPropertySet {
 		return $this->props;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+		$args = PHPDefinitionConstructorParameters::fromJsonDecodedObject($context, $object);
+
+		$parameters = \array_map(
+			static function(\stdClass $objectParam) use ($context): PHPFunctionParameter {
+				return PHPFunctionParameter::fromJsonDecodedObject($context, $objectParam);
+			},
+			$accessor->getProperty(PHPLogicalProperty::kFunctionParameters)
+		);
+
+		$returnType = Bits\createStructuredObjectFromJSONObject(
+			$context,
+			$accessor->getProperty(PHPLogicalProperty::kFunctionReturnType)
+		);
+
+		return self::create(
+			metadata    : $args->metadata,
+			namespace   : $args->namespace,
+			referenceId : $args->referenceId,
+			name        : $args->name,
+			returnType  : $returnType,
+			parameters  : $parameters
+		);
+	}
 }
