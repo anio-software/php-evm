@@ -168,4 +168,22 @@ abstract readonly class PHPTypeCollection extends PHPType {
 
 		return $nested ? "($ret)" : $ret;
 	}
+
+	// handles both PHPUnionType and PHPIntersectionType
+	final static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		return new static(
+			...\array_map(
+				static function(\stdClass $objectType) use ($context): PHPType {
+					return Bits\createStructuredObjectFromJSONObject($context, $objectType);
+				},
+
+				$accessor->getProperty(PHPLogicalProperty::kTypeCollectionMembers)
+			)
+		);
+	}
 }
