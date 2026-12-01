@@ -152,4 +152,49 @@ final class PHPNamespace implements PHPStructuredObject {
 
 		return $currentNamespace;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		$namespace = $context->phpManual->getOrCreateNamespace(
+			$accessor->getProperty(
+				PHPLogicalProperty::kNamespaceFullyQualifiedName
+			)
+		);
+
+		// create all namespaces first
+		foreach ($accessor->getProperty(PHPLogicalProperty::kNamespaceNamespaces) as $value) {
+			$namespace->addNamespace(
+				self::fromJsonDecodedObject($context, $value)
+			);
+		}
+
+		// then go through all definitions
+		$properties = [
+			PHPLogicalProperty::kNamespaceClasses,
+			PHPLogicalProperty::kNamespaceInterfaces,
+			PHPLogicalProperty::kNamespaceEnums,
+			PHPLogicalProperty::kNamespaceConstants,
+			PHPLogicalProperty::kNamespaceFunctions,
+			PHPLogicalProperty::kNamespaceFunctionAliases,
+		];
+
+		foreach ($properties as $property) {
+			foreach ($accessor->getProperty($property) as $definition) {
+				$fullyQualifiedName = $definition->{PHPLogicalProperty::kDefinitionFullyQualifiedName->value};
+
+				self::fromName(
+					$context->phpManual->getGlobalNamespace(),
+					$context->phpManual->parseQualifiedName($fullyQualifiedName)->namespace
+				)->addDefinition(
+					Bits\createStructuredObjectFromJSONObject($context, $definition)
+				);
+			}
+		}
+
+		return $namespace;
+	}
 }
