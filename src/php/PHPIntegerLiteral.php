@@ -84,4 +84,20 @@ final readonly class PHPIntegerLiteral extends PHPNumberLiteral {
 			$str
 		);
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+		$radix = PHPIntegerRadix::fromRadix(
+			$accessor->getProperty(PHPLogicalProperty::kIntegerLiteralRadix)
+		);
+
+		return new self(
+			$accessor->getProperty(PHPLogicalProperty::kLiteralValue),
+			$radix,
+			$accessor->getProperty(PHPLogicalProperty::kExpressionSourceCode)
+		);
+	}
 }
