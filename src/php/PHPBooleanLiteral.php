@@ -23,4 +23,15 @@ final readonly class PHPBooleanLiteral extends PHPLiteral {
 
 		return $value ? $trueInstance : $falseInstance;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		return self::instance(
+			$accessor->getProperty(PHPLogicalProperty::kLiteralValue)
+		);
+	}
 }
