@@ -44,4 +44,16 @@ final readonly class PHPDoubleQuotedStringLiteral extends PHPStringLiteral {
 			), $string
 		);
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		return new self(
+			$accessor->getProperty(PHPLogicalProperty::kLiteralValue),
+			$accessor->getProperty(PHPLogicalProperty::kExpressionSourceCode)
+		);
+	}
 }
