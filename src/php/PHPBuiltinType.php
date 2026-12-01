@@ -76,4 +76,17 @@ final readonly class PHPBuiltinType extends PHPType {
 	public function getLogicalPropertySet(): PHPLogicalPropertySet {
 		return $this->props;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		return self::fromKind(
+			PHPBuiltinTypeKind::from(
+				$accessor->getProperty(PHPLogicalProperty::kBuiltinTypeKind)
+			)
+		);
+	}
 }
