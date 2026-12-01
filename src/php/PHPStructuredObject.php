@@ -12,4 +12,9 @@ interface PHPStructuredObject extends \JsonSerializable {
 	public function toCanonicalizedArray(): array;
 
 	public function jsonSerialize(): mixed;
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static;
 }
