@@ -17,4 +17,15 @@ final readonly class PHPRawExpression extends PHPExpression {
 	public function isRepresentableInCode(): bool {
 		return true;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		return new self(
+			$accessor->getProperty(PHPLogicalProperty::kExpressionSourceCode)
+		);
+	}
 }
