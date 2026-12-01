@@ -23,4 +23,11 @@ final readonly class PHPPlaceholderExpression extends PHPExpression {
 
 		return $instance ??= new self;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		return self::instance();
+	}
 }

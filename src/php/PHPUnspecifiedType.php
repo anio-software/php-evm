@@ -41,4 +41,11 @@ final readonly class PHPUnspecifiedType extends PHPType {
 
 		return $instance;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		return self::instance();
+	}
 }

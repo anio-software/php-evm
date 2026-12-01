@@ -28,4 +28,11 @@ final readonly class PHPManualEnums implements PHPStructuredObject {
 
 		return $instance ??= new self;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		return self::instance();
+	}
 }
