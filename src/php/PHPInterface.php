@@ -26,4 +26,18 @@ final readonly class PHPInterface extends PHPDefinition {
 	): self {
 		return new self($metadata, $namespace, $referenceId, $name);
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$args = PHPDefinitionConstructorParameters::fromJsonDecodedObject($context, $object);
+
+		return new self(
+			metadata    : $args->metadata,
+			namespace   : $args->namespace,
+			referenceId : $args->referenceId,
+			name        : $args->name
+		);
+	}
 }

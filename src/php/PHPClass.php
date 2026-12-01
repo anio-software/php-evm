@@ -31,4 +31,18 @@ final readonly class PHPClass extends PHPDefinition {
 			$name
 		);
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$args = PHPDefinitionConstructorParameters::fromJsonDecodedObject($context, $object);
+
+		return new self(
+			metadata    : $args->metadata,
+			namespace   : $args->namespace,
+			referenceId : $args->referenceId,
+			name        : $args->name
+		);
+	}
 }
