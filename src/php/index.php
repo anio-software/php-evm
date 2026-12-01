@@ -2,6 +2,7 @@
 
 require_once __DIR__."/PHPStructuredObjectDeserializationResolver.php";
 require_once __DIR__."/ValueChange.php";
+require_once __DIR__."/bits/DirectStructuredObjectDeserializationResolver.php";
 require_once __DIR__."/bits/jsonSerializeEnumObject.php";
 require_once __DIR__."/bits/canonicalizeStructuredObject.php";
 require_once __DIR__."/bits/createStructuredObjectFromJSONObject.php";
