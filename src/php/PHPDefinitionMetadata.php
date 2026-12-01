@@ -23,4 +23,23 @@ final readonly class PHPDefinitionMetadata implements PHPStructuredObject {
 	public function getLogicalPropertySet(): PHPLogicalPropertySet {
 		return $this->props;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		return new self(
+			extensionMembership: PHPExtensionMembership::from(
+				$accessor->getProperty(
+					PHPLogicalProperty::kDefinitionMetadataExtensionMembership
+				)
+			),
+
+			bookId: $accessor->getProperty(
+				PHPLogicalProperty::kDefinitionMetadataBookId
+			)
+		);
+	}
 }
