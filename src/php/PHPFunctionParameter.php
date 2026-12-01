@@ -122,4 +122,34 @@ final readonly class PHPFunctionParameter implements PHPStructuredObject {
 	public function getLogicalPropertySet(): PHPLogicalPropertySet {
 		return $this->props;
 	}
+
+	static public function fromJsonDecodedObject(
+		PHPStructuredObjectDeserializationContext $context,
+		\stdClass $object
+	): static {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
+		$name = $accessor->getProperty(PHPLogicalProperty::kFunctionParameterName);
+		$flags = $accessor->getProperty(PHPLogicalProperty::kFunctionParameterFlags);
+		$initializer = $accessor->getProperty(PHPLogicalProperty::kFunctionParameterInitializer);
+
+		if ($initializer !== NULL) {
+			$initializer = Bits\createStructuredObjectFromJSONObject(
+				$context,
+				$initializer
+			);
+		}
+
+		$type = Bits\createStructuredObjectFromJSONObject(
+			$context, $accessor->getProperty(PHPLogicalProperty::kFunctionParameterType)
+		);
+
+		return self::create(
+			name        : $name,
+			type        : $type,
+			isReference : ($flags & self::FLAG_REFERENCE) !== 0,
+			initializer : $initializer,
+			isVariadic  : ($flags & self::FLAG_VARIADIC) !== 0
+		);
+	}
 }
