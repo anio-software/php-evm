@@ -100,19 +100,8 @@ use AnioSoftware\EVM as EVM;
 require_once __DIR__."/src/evm/index.php";
 
 // Load the PHP manuals.
-$result1 = EVM\load(
-	EVM\EVMOptions::default(),
-	new EVM\Loader\XMLv0\Loader(
-		manualPath: __DIR__."/example/manual.xml"
-	)
-);
-
-$result2 = EVM\load(
-	EVM\EVMOptions::default(),
-	new EVM\Loader\XMLv0\Loader(
-		manualPath: __DIR__."/example/manual2.xml"
-	)
-);
+$result1 = EVM\loadXML(__DIR__."/example/manual.xml");
+$result2 = EVM\loadXML(__DIR__."/example/manual2.xml");
 
 // Compute diff
 $diff = $result1->phpManual->getIndex()->diff(
