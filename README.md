@@ -362,6 +362,27 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
 }
 ```
 
+### 🧩 Example: load from JSON
+
+It is also possible to load an already generated JSON manual like this:
+
+```php
+<?php
+
+use AnioSoftware\EVM as EVM;
+
+require_once __DIR__."/src/evm/index.php";
+
+$result = EVM\load(
+	new EVM\EVMOptions,
+	new EVM\Loader\JSONv0\Loader(
+		manualPath: __DIR__."/example/manual.json"
+	)
+);
+```
+
+Preliminary testing has shown that loading a JSON manual is approximately 30% faster than loading its XML counterpart.
+
 ## API
 
 ### Type Hierarchy
