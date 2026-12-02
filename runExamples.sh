@@ -6,3 +6,4 @@ php src/examples/toCode.php example/manual.xml base src/examples/filter/renderab
 php src/examples/fromJSON.php example/manual.json
 php ./README.example.php
 php -d memory_limit=1G ./README.example-diff.php
+php -d memory_limit=1G ./src/examples/loopback.php example/manual.xml
