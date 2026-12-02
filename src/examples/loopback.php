@@ -10,24 +10,14 @@ if (\sizeof($argv) !== 2) {
 	\exit(2);
 }
 
-$result1 = EVM\load(
-	new EVM\EVMOptions,
-	new EVM\Loader\XMLv0\Loader(
-		manualPath: $argv[1]
-	)
-);
+$result1 = EVM\loadXML($argv[1]);
 
 $tmpJsonOutputFilePath1 = \tempnam(\sys_get_temp_dir(), "AnioSoftware");
 $tmpJsonOutputFilePath2 = \tempnam(\sys_get_temp_dir(), "AnioSoftware");
 
 \file_put_contents($tmpJsonOutputFilePath1, $result1->phpManual->toCanonicalJson()."\n");
 
-$result2 = EVM\load(
-	new EVM\EVMOptions,
-	new EVM\Loader\JSONv0\Loader(
-		manualPath: $tmpJsonOutputFilePath1
-	)
-);
+$result2 = EVM\loadJSON($tmpJsonOutputFilePath1);
 
 \file_put_contents($tmpJsonOutputFilePath2, $result2->phpManual->toCanonicalJson()."\n");
 
