@@ -159,7 +159,7 @@ final class LoaderInstance extends EVM\EVMLoaderInstance {
 			functions       : $functions,
 			functionAliases : $functionAliases,
 			additional      : [
-				"extraction" => $extraction,
+				"extraction"    => $extraction,
 				"index updates" => $updateIndexTiming
 			]
 		);
