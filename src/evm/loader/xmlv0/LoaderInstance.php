@@ -119,7 +119,7 @@ final class LoaderInstance extends EVM\EVMLoaderInstance {
 	public function load(): EVM\EVMLoadResult {
 		$data = [];
 
-		$extraction = EVM\EVMTimingStatistics::measure(
+		$extractionTiming = EVM\EVMTimingStatistics::measure(
 			function() use (&$data): void {
 				$data = extractPHPXMLElementsData($this);
 			}
@@ -159,7 +159,7 @@ final class LoaderInstance extends EVM\EVMLoaderInstance {
 			functions       : $functions,
 			functionAliases : $functionAliases,
 			additional      : [
-				"extraction"    => $extraction,
+				"extraction"    => $extractionTiming,
 				"index updates" => $updateIndexTiming
 			]
 		);

@@ -34,7 +34,7 @@ final class LoaderInstance extends EVM\EVMLoaderInstance {
 			$this->phpManual
 		);
 
-		$extraction = EVM\EVMTimingStatistics::measure(
+		$extractionTiming = EVM\EVMTimingStatistics::measure(
 			function() use ($context): void {
 				EVM\PHP\Bits\createStructuredObjectFromJSONObject(
 					$context, $this->jsonDocument
@@ -54,7 +54,7 @@ final class LoaderInstance extends EVM\EVMLoaderInstance {
 			functions       : 0,
 			functionAliases : 0,
 			additional      : [
-				"extraction"    => $extraction,
+				"extraction"    => $extractionTiming,
 				"index updates" => $updateIndexTiming
 			]
 		);
