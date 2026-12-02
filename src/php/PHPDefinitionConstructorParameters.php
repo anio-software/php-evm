@@ -15,19 +15,21 @@ final readonly class PHPDefinitionConstructorParameters {
 		PHPStructuredObjectDeserializationContext $context,
 		\stdClass $object
 	): self {
+		$accessor = new PHPStructuredObjectJSONAccessor($object);
+
 		$qualifiedName = $context->phpManual->parseQualifiedName(
-			$object->{PHPLogicalProperty::kDefinitionFullyQualifiedName->value}
+			$accessor->getProperty(PHPLogicalProperty::kDefinitionFullyQualifiedName)
 		);
 
 		return new self(
-			PHPDefinitionKind::from($object->{PHPLogicalProperty::kDefinitionKind->value}),
+			PHPDefinitionKind::from($accessor->getProperty(PHPLogicalProperty::kDefinitionKind)),
 			PHPDefinitionMetadata::fromJsonDecodedObject(
 				$context,
-				$object->{PHPLogicalProperty::kDefinitionMetadata->value}
+				$accessor->getProperty(PHPLogicalProperty::kDefinitionMetadata)
 			),
 			$context->phpManual->getOrCreateNamespace($qualifiedName->namespace),
-			$object->{PHPLogicalProperty::kReferenceId->value},
-			$object->{PHPLogicalProperty::kDefinitionName->value}
+			$accessor->getProperty(PHPLogicalProperty::kReferenceId),
+			$accessor->getProperty(PHPLogicalProperty::kDefinitionName)
 		);
 	}
 }
