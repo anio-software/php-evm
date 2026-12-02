@@ -404,5 +404,3 @@ Here's a snippet of how the function [`str_pad`](https://php.net/str_pad) is rep
 
 - Formalize JSON format.
 - Formalize PHP api.
-- Add the ability to create the same object structure from the json file:
-For example: `$manualFromXml = new PHPManual("manual.xml"); $manualFromJson = new PHPManual("manual.json")`
