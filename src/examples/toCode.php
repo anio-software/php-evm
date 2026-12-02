@@ -46,7 +46,7 @@ function handlePHPFunction(EVM\PHP\PHPFunction $fn, bool $last): void {
 // Load the PHP manual.
 $result = EVM\load(
 	EVM\EVMOptions::default(),
-	new EVM\Loader\XMLv0\Loader(
+	new EVM\Loader\XML\Loader(
 		manualPath: $argv[1]
 	)
 );

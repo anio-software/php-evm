@@ -12,7 +12,7 @@ if (\sizeof($argv) !== 2) {
 
 $result = EVM\load(
 	new EVM\EVMOptions,
-	new EVM\Loader\XMLv0\Loader(
+	new EVM\Loader\XML\Loader(
 		manualPath: $argv[1]
 	)
 );

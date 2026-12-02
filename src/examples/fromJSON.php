@@ -12,7 +12,7 @@ if (\sizeof($argv) !== 2) {
 
 $result = EVM\load(
 	new EVM\EVMOptions,
-	new EVM\Loader\JSONv0\Loader(
+	new EVM\Loader\JSON\Loader(
 		manualPath: $argv[1]
 	)
 );
