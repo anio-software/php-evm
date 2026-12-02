@@ -20,6 +20,7 @@ require_once __DIR__."/EVMStatistics.php";
 require_once __DIR__."/loader/xmlv0/index.php";
 require_once __DIR__."/loader/xml/index.php";
 require_once __DIR__."/loader/jsonv0/index.php";
+require_once __DIR__."/loader/json/index.php";
 
 require_once __DIR__."/load.php";
 require_once __DIR__."/loadXML.php";
