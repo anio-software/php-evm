@@ -8,6 +8,6 @@ function loadXML(
 ): EVMLoadResult {
 	return load(
 		$options ?? EVMOptions::default(),
-		new Loader\XMLv0\Loader($manualPath)
+		new Loader\XML\Loader($manualPath)
 	);
 }
