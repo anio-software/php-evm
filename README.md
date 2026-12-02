@@ -418,7 +418,9 @@ Preliminary testing has shown that loading a JSON manual is approximately 30% fa
 │    ├──PHPRawExpression
 │    └──PHPConstantFetchExpression
 ├──PHPFunctionParameter
-└──PHPNamespace
+├──PHPNamespace
+├──PHPManualEnums
+└──PHPManual
 ```
 
 ## Todo
