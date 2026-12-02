@@ -5,12 +5,7 @@ use AnioSoftware\EVM as EVM;
 require_once __DIR__."/src/evm/index.php";
 
 // Load the PHP manual.
-$result = EVM\load(
-	EVM\EVMOptions::default(),
-	new EVM\Loader\XMLv0\Loader(
-		manualPath: __DIR__."/example/manual.xml"
-	)
-);
+$result = EVM\loadXML(__DIR__."/example/manual.xml");
 
 // Retrieve a function from the manual.
 $function = $result->phpManual->getIndex()->getFunctions()["\\strpos"];
