@@ -354,7 +354,7 @@ require_once __DIR__."/src/evm/index.php";
 
 $result = EVM\load(
 	new EVM\EVMOptions,
-	new EVM\Loader\JSONv0\Loader(
+	new EVM\Loader\JSON\Loader(
 		manualPath: __DIR__."/example/manual.json"
 	)
 );
